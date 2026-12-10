@@ -1,5 +1,8 @@
 # LeasePost
 
+[![CI](https://github.com/iwang-1/leasepost/actions/workflows/tests.yml/badge.svg)](https://github.com/iwang-1/leasepost/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![dependencies: standard library only](https://img.shields.io/badge/dependencies-stdlib_only-brightgreen)](#)
 
 A durable background-job queue for worker processes sharing one local disk. The hard case is a paused worker: its lease expires, a replacement finishes the job, then the original worker wakes up and tries to publish an obsolete result. LeasePost checks a generation number and the lease deadline in the same transaction that stores the result.
